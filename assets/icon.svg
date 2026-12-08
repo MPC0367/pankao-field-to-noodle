@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="38 9 84 84" fill="none" color="#293f32"><rect x="38" y="9" width="84" height="84" rx="18" fill="#fbf4e7"/>  <g class="seal-initials" stroke="currentColor" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round">
-    <path class="seal-stem" pathLength="1" d="M55 34Q54 49 55 69"/>
-    <path class="seal-bowl" pathLength="1" d="M47 34C57 28 75 30 78 39C82 50 68 56 52 55"/>
-    <path class="seal-stem" pathLength="1" d="M87 31Q86 51 87 69"/>
-    <path class="seal-arm" pathLength="1" d="M108 31C106 40 99 49 88 53Q99 60 112 70"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" color="#293f32"><rect width="88" height="88" rx="18" fill="#fbf4e7"/><g transform="translate(4 16)"><g fill="currentColor">
+  <path class="pk-letter-p" fill-rule="evenodd" d="M4 7h19c11.1 0 17.5 5.8 17.5 15.3S33.6 38 22.4 38H13v12H4V7Zm9 8v15h9.3c5.9 0 9.1-2.6 9.1-7.6S28.2 15 22.3 15H13Z"/>
+  <path class="pk-letter-k" d="M44 7h9v21l5.5-5.1L77 50H66.3L53 31.3V50h-9V7Z"/>
+  <path class="pk-grain" fill="var(--pankao-grain, #945839)" d="M54.1 26.4C54.8 14.7 63.8 6.1 77 4.6c-2.1 12.2-10.6 20-22.9 21.8Z"/>
+</g></g></svg>
