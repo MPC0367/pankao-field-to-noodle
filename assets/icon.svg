@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" color="#293f32"><rect width="88" height="88" rx="18" fill="#fbf4e7"/><g transform="translate(4 16)"><g fill="currentColor">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" color="#302925"><rect width="88" height="88" rx="18" fill="#fbf8f1"/><g transform="translate(4 16)"><g fill="currentColor">
   <path class="pk-letter-p" fill-rule="evenodd" d="M4 7h19c11.1 0 17.5 5.8 17.5 15.3S33.6 38 22.4 38H13v12H4V7Zm9 8v15h9.3c5.9 0 9.1-2.6 9.1-7.6S28.2 15 22.3 15H13Z"/>
   <path class="pk-letter-k" d="M44 7h9v21l5.5-5.1L77 50H66.3L53 31.3V50h-9V7Z"/>
   <path class="pk-grain" fill="var(--pankao-grain, #945839)" d="M54.1 26.4C54.8 14.7 63.8 6.1 77 4.6c-2.1 12.2-10.6 20-22.9 21.8Z"/>
