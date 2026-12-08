@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { products, scenes, moreDishes } from "./content.mjs";
 
 const output = new URL("./site/", import.meta.url);
@@ -20,8 +21,16 @@ const seal = (
   await readFile(new URL("assets/pankao-seal.svg", output), "utf8")
 ).trim();
 // The browser icon uses the same master geometry as the masthead and intro.
-const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" color="#293f32"><rect width="88" height="88" rx="18" fill="#fbf4e7"/><g transform="translate(4 16)">${seal.replace(/<svg[^>]*>/, '<g fill="currentColor">').replace("</svg>", "</g>")}</g></svg>`;
+const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" color="#302925"><rect width="88" height="88" rx="18" fill="#fbf8f1"/><g transform="translate(4 16)">${seal.replace(/<svg[^>]*>/, '<g fill="currentColor">').replace("</svg>", "</g>")}</g></svg>`;
 await writeFile(new URL("assets/icon.svg", output), favicon + "\n");
+async function assetUrl(path) {
+  const bytes = await readFile(new URL(path, output));
+  const version = createHash("sha256").update(bytes).digest("hex").slice(0, 10);
+  return `${path}?v=${version}`;
+}
+const [stylesheet, script, browserIcon] = await Promise.all(
+  ["assets/styles.css", "assets/site.js", "assets/icon.svg"].map(assetUrl),
+);
 const mark = seal.replace("<svg ", '<svg class="brand-mark" ');
 const studioCredit = (
   await readFile(new URL("./o2-credit.html", import.meta.url), "utf8")
@@ -64,19 +73,25 @@ function footer(home) {
   return `<footer><div class="outer footer-inside"><a class="brand" href="${base}#home" aria-label="Pankao home">${brand}</a><p>Saha Pankao Company Limited<br><span>Landscape, ingredients and dishes are AI illustrations.</span></p><a class="back-top" href="#home">Back to top ↑</a></div><div class="outer studio-signature">${studioCredit}</div></footer>`;
 }
 const head = (title, desc, extra = "") =>
-  `<!doctype html><html lang="en" data-type="product"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fbf3e4"><meta name="robots" content="noindex,nofollow"><meta name="description" content="${desc}"><meta name="page-type" content="product"><meta name="site-kind" content="other"><title>${title}</title><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/styles.css">${extra}<script defer src="assets/site.js"></script></head>`;
+  `<!doctype html><html lang="en" data-type="product"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fbf8f1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="${desc}"><meta name="page-type" content="product"><meta name="site-kind" content="other"><title>${title}</title><link rel="icon" href="${browserIcon}" type="image/svg+xml"><link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${stylesheet}">${extra}<script defer src="${script}"></script></head>`;
 function opening() {
   return `<div class="brand-intro" aria-hidden="true">${seal}</div>`;
 }
 const enableOpening = `<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("scroll-art");const nav=performance.getEntriesByType("navigation")[0];if((!location.hash||location.hash==="#home")&&(!nav||nav.type!=="back_forward")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("with-intro")}catch{}</script>`;
 function hero() {
   const s = scenes[0];
-  return `<div class="hero-passage"><section class="hero" aria-label="From rice field to Thai table" aria-roledescription="carousel">
-  <div class="hero-art" aria-hidden="true"><div class="hero-shot is-current"><picture><source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/images/rice-fields-portrait.webp">${photo(s.image, "", "100vw", true, true)}</picture><canvas class="field-depth" aria-hidden="true"></canvas></div><div class="hero-shot"></div><div class="hero-shot"></div></div><div class="hero-shade"></div>
-  <div class="outer hero-inner"><div class="hero-story"><p class="eyebrow light-rule">Thai rice noodle makers</p><h1><span data-first>${s.first}</span><br><em data-second>${s.second}</em></h1>
-    <p class="hero-intro" data-intro>${s.intro}</p><a class="button ivory" data-hero-link href="${s.target}"><span>${s.cta}</span>${icon("down")}</a>
-  </div><div class="hero-strip"><div class="scene-info"><span class="scene-counter"><b data-scene-num>01</b> / 03</span><span class="scene-line"></span><span data-scene-label>${s.label}</span></div>
-  <div class="scene-controls" hidden>${controls("left", "Previous scene", 'data-scene-step="-1"')}${controls("right", "Next scene", 'data-scene-step="1"')}</div></div></div>
+  const slides = scenes.map((scene, index) => {
+    const field = scene.image === "rice-fields";
+    const wide = field || scene.image === "thai-table";
+    const mobileCrop = wide ? `<source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/images/${scene.image}-portrait.webp">` : "";
+    return `<div class="hero-shot${index === 0 ? " is-current" : ""}" data-image="${scene.image}"><picture>${mobileCrop}${photo(scene.image, "", "(max-width: 700px) 100vw, 53vw", index === 0, wide)}</picture>${field ? '<canvas class="field-depth" aria-hidden="true"></canvas>' : ""}</div>`;
+  }).join("");
+  return `<div class="hero-passage"><section class="hero" aria-label="Pankao rice noodles" aria-roledescription="carousel">
+  <div class="hero-art" aria-hidden="true">${slides}</div>
+  <div class="hero-story"><p class="eyebrow dark-rule">Nonthaburi, Thailand</p><h1><span data-first>${s.first}</span><br><em data-second>${s.second}</em></h1>
+    <p class="hero-intro" data-intro>${s.intro}</p><div class="hero-actions"><a class="button" data-hero-link href="${s.target}"><span>${s.cta}</span>${icon("down")}</a><a class="hero-enquiry" href="#contact">OEM enquiries ${icon("northeast")}</a></div>
+  </div><div class="hero-strip"><div class="scene-info"><span class="scene-counter"><b data-scene-num>01</b> / ${n(scenes.length - 1)}</span><span class="scene-line"></span><span data-scene-label>${s.label}</span></div>
+  <div class="scene-controls" hidden>${controls("left", "Previous scene", 'data-scene-step="-1"')}${controls("right", "Next scene", 'data-scene-step="1"')}</div></div>
   <span class="sr-only" aria-live="polite" data-scene-live></span><script type="application/json" id="scene-data">${JSON.stringify(scenes)}</script></section></div>`;
 }
 function collection() {
@@ -140,7 +155,7 @@ function kitchen() {
  <div class="dish-wheel" id="dish-wheel" tabindex="0" role="region" aria-label="Thai dish gallery, scroll horizontally"><div class="wheel-track">${dishes.map(({ p, dish, image, alt, fragment }) => `<a class="dish" href="${page(p)}#${fragment}"><div class="dish-photo">${photo(image, alt, "(max-width: 660px) 84vw, 36vw")}</div><div class="dish-caption"><div><small>${p.name}</small><h3>${dish}</h3></div>${icon("northeast")}</div></a>`).join("")}</div></div><div class="outer wheel-foot"><span class="wheel-index" aria-hidden="true">01 / ${String(dishes.length).padStart(2, "0")}</span><div class="wheel-line"><span></span></div></div><span data-dish-live class="sr-only" aria-live="polite"></span></section>`;
 }
 function about() {
-  return `<section id="about" class="about"><div class="about-photo">${photo("rice-grain", "A bamboo tray of uncooked rice in warm light", "(max-width: 700px) 100vw, 50vw", false, true)}</div><div class="about-copy"><p class="eyebrow light-rule">About Pankao</p><h2>A noodle maker<br>in <em>Nonthaburi.</em></h2><p>Saha Pankao makes dried rice noodles in Sai Noi, Thailand. Alongside its own <a class="about-brand-link" href="#mr-noodles">Mr. Noodles</a> range, the company manufactures noodles for other brands.</p><p>For a private-label project, the conversation starts with the dish you have in mind and the cut that suits it.</p><a href="#contact" class="text-link">Talk to Pankao ${icon("right")}</a></div></section>`;
+  return `<section id="about" class="about"><div class="about-photo">${photo("vermicelli", "Fine strands of dried rice vermicelli gathered in a skein", "(max-width: 700px) 100vw, 50vw")}</div><div class="about-copy"><p class="eyebrow light-rule">About Pankao</p><h2>Rice noodle manufacturing<br>in <em>Nonthaburi.</em></h2><p>At our Sai Noi facility, we make rice sticks, rice vermicelli, rice flakes and brown rice noodles. Alongside its own <a class="about-brand-link" href="#mr-noodles">Mr. Noodles</a> range, the company manufactures noodles for other brands.</p><p>For a private-label enquiry, tell us which noodle you need, how you plan to serve it and your packing requirements.</p><a href="#contact" class="text-link">Talk to Pankao ${icon("right")}</a></div></section>`;
 }
 function contact() {
   const map =
@@ -152,8 +167,8 @@ function contact() {
 }
 const home =
   head(
-    "Pankao Thailand — From field to noodle",
-    "Discover Saha Pankao’s Thai rice noodles, food pairings and private-label manufacturing in Nonthaburi.",
+    "Saha Pankao — Thai Rice Noodle Manufacturer",
+    "Thai rice noodle manufacturer for private-label food brands. Explore dried rice sticks, rice vermicelli, flakes and brown rice noodles from Saha Pankao.",
     enableOpening,
   ) +
   `<body id="home">${opening()}${header(true)}<main id="main">${hero()}${collection()}${houseBrand()}${kitchen()}${about()}${contact()}</main>${footer(true)}</body></html>`;

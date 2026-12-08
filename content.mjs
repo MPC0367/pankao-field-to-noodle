@@ -78,20 +78,20 @@ export const products = [
 ];
 export const scenes = [
   {
-    image: "rice-fields",
-    first: "From field",
-    second: "to noodle.",
-    label: "The rice fields",
-    intro: "Rice noodles made in Thailand, for your brand.",
+    image: "rice-stick",
+    first: "We make",
+    second: "rice noodles.",
+    label: "Rice sticks · Flat ribbons",
+    intro: "Saha Pankao manufactures dried rice noodles in Thailand for private-label food brands and our own Mr. Noodles range.",
     cta: "Explore our noodles",
     target: "#products",
   },
   {
-    image: "rice-grain",
+    image: "rice-fields",
     first: "It starts",
     second: "with rice.",
-    label: "The grain",
-    intro: "One ingredient takes on a different character with every cut.",
+    label: "The Thai rice landscape",
+    intro: "Fine strands, flat ribbons and sheets each bring something different to a dish. Find the cut that fits your product.",
     cta: "Meet the cuts",
     target: "#products",
   },

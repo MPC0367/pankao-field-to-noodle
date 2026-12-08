@@ -124,7 +124,7 @@
   }
 
   function landscapeMotion(hero) {
-    const field = hero.querySelector(".hero-shot");
+    const field = hero.querySelector('.hero-shot[data-image="rice-fields"]');
     const image = field.querySelector("img");
     const canvas = field.querySelector("canvas");
     const passage = hero.parentElement;
@@ -135,7 +135,7 @@
     }
     let frame = 0;
     let visible = true;
-    let active = true;
+    let active = field.classList.contains("is-current");
     let geometry;
     let lastProgress = -1;
     const sourcePhoto = new Image();
@@ -256,8 +256,8 @@
     addEventListener("scroll", queue, { passive: true });
     addEventListener("pageshow", resize);
     queue();
-    return (index) => {
-      active = index === 0;
+    return () => {
+      active = field.classList.contains("is-current");
       lastProgress = -1;
       queue();
     };
@@ -268,40 +268,18 @@
     if (!hero) return;
     const scenes = JSON.parse($("#scene-data").textContent);
     const shots = $$(".hero-shot", hero);
-    const cache = new Map();
     const showDepth = landscapeMotion(hero);
     let requested = 0,
       displayed = 0,
       token = 0;
-    function getImage(scene) {
-      const portrait = matchMedia(
-        "(max-width: 700px) and (orientation: portrait)",
-      ).matches;
-      const key = scene.image + (portrait ? "-portrait" : "");
-      if (!cache.has(key)) {
-        const image = new Image();
-        image.alt = "";
-        image.sizes = "100vw";
-        if (!portrait)
-          image.srcset =
-            "assets/images/" +
-            scene.image +
-            "-sm.webp 740w, assets/images/" +
-            scene.image +
-            ".webp 1600w";
-        image.src = "assets/images/" + key + ".webp";
-        cache.set(key, image);
-      }
-      return cache.get(key);
-    }
     async function step(delta) {
       requested = wrap(requested + delta, scenes.length);
       const index = requested,
         revision = ++token,
         scene = scenes[index];
       if (index === displayed) return;
-      const image =
-        index === 0 ? shots[0].querySelector("picture img") : getImage(scene);
+      const image = shots[index].querySelector("img");
+      image.loading = "eager";
       try {
         await image.decode();
       } catch {
@@ -311,10 +289,9 @@
         }
       }
       if (revision !== token) return;
-      if (index !== 0) shots[index].replaceChildren(image.cloneNode());
       shots[index].classList.add("is-current");
       shots[displayed].classList.remove("is-current");
-      showDepth?.(index);
+      showDepth?.();
       displayed = index;
       $("[data-first]", hero).textContent = scene.first;
       $("[data-second]", hero).textContent = scene.second;
