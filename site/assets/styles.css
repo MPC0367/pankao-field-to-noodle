@@ -227,19 +227,31 @@ button {
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: 48% 52%;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) auto;
   min-height: 528px;
   height: min(calc(100svh - var(--mast)), 880px);
   overflow: hidden;
-  background: var(--cream);
+  background: #54442d;
+  color: var(--cream);
 }
 .hero-art {
-  position: relative;
-  grid-area: 1 / 2;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
   overflow: hidden;
   pointer-events: none;
-  background: var(--husk);
+  background: #54442d;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(29 23 19 / 84%) 0%, rgb(29 23 19 / 65%) 32%, rgb(29 23 19 / 10%) 68%, transparent 84%),
+    linear-gradient(0deg, rgb(29 23 19 / 70%), transparent 24%);
 }
 .hero-shot {
   position: absolute;
@@ -275,19 +287,19 @@ button {
   flex: none;
   background: currentColor;
 }
-.hero .eyebrow { color: var(--muted); }
+.hero .eyebrow { color: #f7e5ca; }
 .hero h1 {
   font-size: clamp(66px, min(7.75vw, 14vh), 140px);
   line-height: .92;
   letter-spacing: -.035em;
   margin: clamp(22px, 3vh, 38px) 0 23px;
 }
-.hero h1 em { color: var(--clay); }
+.hero h1 em { color: #ffe4a9; }
 .hero-intro {
   font-size: clamp(16px, 1.2vw, 20px);
   max-width: 40ch;
   line-height: 1.55;
-  color: var(--muted);
+  color: var(--cream);
 }
 .hero-actions {
   display: flex;
@@ -331,8 +343,9 @@ button {
 .button:active {
   transform: translateY(1px);
 }
-.hero .button { color: var(--cream); background: var(--dark); }
-.hero .button:hover { background: var(--clay); }
+.hero .button { color: var(--ink); background: var(--cream); }
+.hero .button:hover { background: #ffe4a9; }
+.hero :focus-visible { outline-color: #ffe4a9; }
 .green {
   background: var(--dark);
   color: var(--cream);
@@ -345,7 +358,7 @@ button {
   justify-content: space-between;
   gap: 16px;
   min-height: 85px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgb(251 248 241 / 32%);
 }
 .scene-info,
 .scene-controls,
@@ -364,6 +377,7 @@ button {
   letter-spacing: 0.1em;
   font-variant-numeric: tabular-nums;
 }
+.scene-counter { white-space: nowrap; }
 .scene-counter b {
   font-weight: 700;
 }
@@ -398,7 +412,7 @@ button {
   width: 19px;
 }
 .scene-controls .circle {
-  border-color: #a49385;
+  border-color: rgb(251 248 241 / 78%);
 }
 .section-title h2,
 .about h2,
@@ -803,16 +817,18 @@ footer {
     margin: 0;
   }
   .hero {
-    grid-template-columns: minmax(0,1fr);
-    grid-template-rows: auto auto auto;
-    height: auto;
-    min-height: 0;
+    height: min(calc(100svh - var(--mast)), 860px);
+    min-height: 515px;
   }
-  .hero-art {
-    grid-area: 2 / 1;
-    height: clamp(185px, 30svh, 320px);
+  .hero::before {
+    background:
+      linear-gradient(0deg, rgb(26 20 15 / 88%), rgb(26 20 15 / 66%) 46%, transparent 84%),
+      linear-gradient(90deg, rgb(26 20 15 / 32%), transparent 82%);
   }
-  .hero-story { padding: 36px var(--gutter) 28px; }
+  .hero-story {
+    align-self: end;
+    padding: 24px var(--gutter) clamp(22px, 5svh, 50px);
+  }
   .hero h1 {
     font-size: clamp(65px, 14vw, 91px);
     margin: 17px 0 15px;
@@ -820,7 +836,6 @@ footer {
   .hero-actions { margin-top: 16px; gap: 7px 19px; }
   .hero-shot img { object-position: 54% 52%; }
   .hero-strip {
-    grid-area: 3 / 1;
     min-height: 67px;
   }
   .scene-info {
@@ -1153,7 +1168,7 @@ footer {
 .has-depth .hero-story {
   translate: 0 var(--story-travel, 0px);
 }
-.hero-shot:not([data-image="rice-fields"]) img {
+.hero-shot:not([data-image="rice-fields-harvest"]) img {
   transform: scale(calc(1.035 * var(--scene-zoom, 1))) translate(var(--pan-x, 0), var(--pan-y, 0));
   transition: transform .55s ease-out;
 }
@@ -1231,7 +1246,7 @@ footer {
   .has-depth .hero-story {
     translate: none;
   }
-  .hero-shot:not([data-image="rice-fields"]) img {
+  .hero-shot:not([data-image="rice-fields-harvest"]) img {
     transform: none;
   }
 }
@@ -1270,7 +1285,7 @@ footer {
   margin-right: 12px;
 }
 .noodle-controls .circle {
-  border-color: #a49385;
+  border-color: rgb(251 248 241 / 78%);
 }
 .noodle-controls .circle:hover {
   background: var(--oat);

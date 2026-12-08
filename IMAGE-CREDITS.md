@@ -2,9 +2,11 @@
 
 The landscape, ingredient studies and serving suggestions were generated for this local preview with the built-in ImageGen tool. Responsive sizes and portrait crops derive from the same source image.
 
-## rice-fields
+## rice-fields-harvest
 
-Create an exceptional cinematic landscape photograph as a full-bleed wide 16:9 web hero for a Thai rice noodle brand, no graphic design, no text. Landscape 2048x1152 or wider. Early warm morning in the Thai countryside, vast lush jade and olive green rice fields sweeping from left to right on the gently rolling foothills of Northern Thailand. Photographed from a slightly elevated hillside at human scale, organic ridged paddy embankments curve diagonally through the right half, warm antique gold sunrise in the upper right, a tiny dark timber Thai field shelter with sloped roof and a few banana trees in the right middle distance. Layered blue-green mountains and thin golden mist in the background, sophisticated real 35mm travel magazine photography, richly textured grains and grass, pale warm sky upper quarter, gently muted film colors and a deep dark olive lower left foreground providing natural negative space for overlaid typography. No people close to camera, no buildings except the tiny shelter, no graphics or typography, no watermark, no logos. The landscape should be lush, warm, painterly in its light yet photographic, immersive and quietly striking.
+Illustrative Thai rice harvest, edited from the original generated landscape with ImageGen. The desktop, small and portrait WebP files all use this edit. The mobile crop keeps the timber shelter and terraced paddies in view.
+
+> Edit the supplied Thai rice-field photograph from growing season to the last days before harvest. Preserve the layered terraces, timber field shelter, distant hills, tree canopy and warm morning light. Fill every paddy with ripe golden rice, from pale straw to honey and amber, with grain-heavy panicles bending in the foreground. Keep the trees and distant hills naturally muted; avoid a yellow filter across the sky. Deliver a photorealistic wide website hero image with no text or graphics.
 
 ## pad-thai
 

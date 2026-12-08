@@ -81,10 +81,10 @@ const enableOpening = `<script>try{if(!matchMedia("(prefers-reduced-motion: redu
 function hero() {
   const s = scenes[0];
   const slides = scenes.map((scene, index) => {
-    const field = scene.image === "rice-fields";
+    const field = scene.image === "rice-fields-harvest";
     const wide = field || scene.image === "thai-table";
     const mobileCrop = wide ? `<source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/images/${scene.image}-portrait.webp">` : "";
-    return `<div class="hero-shot${index === 0 ? " is-current" : ""}" data-image="${scene.image}"><picture>${mobileCrop}${photo(scene.image, "", "(max-width: 700px) 100vw, 53vw", index === 0, wide)}</picture>${field ? '<canvas class="field-depth" aria-hidden="true"></canvas>' : ""}</div>`;
+    return `<div class="hero-shot${index === 0 ? " is-current" : ""}" data-image="${scene.image}"><picture>${mobileCrop}${photo(scene.image, "", "100vw", index === 0, wide)}</picture>${field ? '<canvas class="field-depth" aria-hidden="true"></canvas>' : ""}</div>`;
   }).join("");
   return `<div class="hero-passage"><section class="hero" aria-label="Pankao rice noodles" aria-roledescription="carousel">
   <div class="hero-art" aria-hidden="true">${slides}</div>
