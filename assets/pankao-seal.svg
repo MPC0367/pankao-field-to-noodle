@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 98" fill="none" aria-hidden="true" focusable="false">
+  <ellipse class="seal-oval" cx="80" cy="49" rx="76" ry="44" stroke="currentColor" stroke-width="2.2" pathLength="1"/>
+  <g class="seal-rice" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+    <path class="seal-ear" pathLength="1" d="M43 71C29 65 20 52 18 34M21 49C14 45 13 41 13 37C18 40 20 44 21 49ZM25 56C25 49 27 45 30 42C30 48 28 53 25 56ZM32 64C24 64 20 61 17 57C23 57 28 60 32 64ZM35 66C32 60 33 55 34 52C37 57 37 61 35 66Z"/>
+    <path class="seal-ear" transform="translate(160 0) scale(-1 1)" pathLength="1" d="M43 71C29 65 20 52 18 34M21 49C14 45 13 41 13 37C18 40 20 44 21 49ZM25 56C25 49 27 45 30 42C30 48 28 53 25 56ZM32 64C24 64 20 61 17 57C23 57 28 60 32 64ZM35 66C32 60 33 55 34 52C37 57 37 61 35 66Z"/>
+  </g>
+  <g class="seal-initials" stroke="currentColor" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round">
+    <path class="seal-stem" pathLength="1" d="M55 34Q54 49 55 69"/>
+    <path class="seal-bowl" pathLength="1" d="M47 34C57 28 75 30 78 39C82 50 68 56 52 55"/>
+    <path class="seal-stem" pathLength="1" d="M87 31Q86 51 87 69"/>
+    <path class="seal-arm" pathLength="1" d="M108 31C106 40 99 49 88 53Q99 60 112 70"/>
+  </g>
+</svg>
