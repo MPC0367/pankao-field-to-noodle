@@ -1,0 +1,25 @@
+# Saha Pankao website
+
+## Platform
+
+A standalone English-language web preview for OEM and private-label buyers. The build starts from an empty folder. The owner's December 7 brief supplies the product direction.
+
+## Product and visual direction
+
+Visitors explore a Thai landscape, browse four published noodle formats, read pairing notes, and contact the manufacturer. The photographic noodle gallery supports swipe, trackpad, mouse wheel, keyboard and arrow controls. Each photograph opens its own format and pairing guide. A separate Mr. Noodles feature presents Pankao’s in-house brand with its rice vermicelli and rice stick formats. The hero and dish wheel support direct selection, touch, and reduced motion. A buyer can reach a real phone or email from any product. The food, ingredients and landscape are illustrative AI imagery.
+
+The opening redraws Pankao’s historic oval, PK initials and rice ears in field green and clay. The same seal appears in the masthead. As visitors scroll, the rice-field image moves through three blended depths before the paper edge of the collection rises into view. Reduced-motion mode uses the still landscape and skips the opening. The shared footer carries the studio’s official linked O2 mark.
+
+## Content sources
+
+- [Pankao product catalogue](https://www.pankaothai.com/product_en.html) and its four linked format pages.
+- [Official Mr. Noodles catalogue](https://www.pankaothai.com/mrnoodles_en.html) identifies its rice vermicelli and rice stick formats.
+- [Original Pankao logo](https://www.pankaothai.com/images/pankao_logo.gif) for the simplified seal and its drawing sequence.
+- [Pankao company history](https://www.pankaothai.com/history_en.html) and [published business contacts](https://www.pankaothai.com/contact_en.html).
+- [Dek-Sen-Yai pairing guide](https://deksenyai.com/recipes) for the principle of matching cut to dish. Specific menus are original serving suggestions.
+- [Monograno archive](https://monograno.archive.basili.co/) for the landscape-to-collection sequence and image browsing.
+
+## Local use
+
+Open `site/index.html` in a browser. All fonts, photographs, styles and interactions are local. Edit `content.mjs` or `build.mjs` and run `node build.mjs` to regenerate the five pages. For HTTP, run `python3 -m http.server 4567 --bind 127.0.0.1 --directory site` from this folder. Verify current availability and contact details with Pankao before a public launch.
+
