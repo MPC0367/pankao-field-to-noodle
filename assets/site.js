@@ -124,7 +124,7 @@
   }
 
   function landscapeMotion(hero) {
-    const field = hero.querySelector('.hero-shot[data-image="rice-fields"]');
+    const field = hero.querySelector('.hero-shot[data-image="rice-fields-harvest"]');
     const image = field.querySelector("img");
     const canvas = field.querySelector("canvas");
     const passage = hero.parentElement;
