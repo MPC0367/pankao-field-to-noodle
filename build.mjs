@@ -8,6 +8,8 @@ const paths = {
   left: '<path d="M20 12H5m6-6-6 6 6 6"/>',
   down: '<path d="M12 4v15m-6-6 6 6 6-6"/>',
   northeast: '<path d="M5 19 18 6M6 6h12v12"/>',
+  pause: '<path d="M9 5v14m6-14v14"/>',
+  play: '<path d="m8 5 11 7-11 7Z"/>',
   menu: '<path d="M3 8h18M3 16h18"/>',
   close: '<path d="m5 5 14 14M19 5 5 19"/>',
   pin: '<path d="M18.5 10c0 5-6.5 11-6.5 11S5.5 15 5.5 10a6.5 6.5 0 1 1 13 0Z"/><circle cx="12" cy="10" r="2"/>',
@@ -17,6 +19,9 @@ const icon = (name) =>
 const seal = (
   await readFile(new URL("assets/pankao-seal.svg", output), "utf8")
 ).trim();
+// The browser icon uses the same master geometry as the masthead and intro.
+const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" color="#293f32"><rect width="88" height="88" rx="18" fill="#fbf4e7"/><g transform="translate(4 16)">${seal.replace(/<svg[^>]*>/, '<g fill="currentColor">').replace("</svg>", "</g>")}</g></svg>`;
+await writeFile(new URL("assets/icon.svg", output), favicon + "\n");
 const mark = seal.replace("<svg ", '<svg class="brand-mark" ');
 const studioCredit = (
   await readFile(new URL("./o2-credit.html", import.meta.url), "utf8")
@@ -131,8 +136,8 @@ function kitchen() {
       fragment: d.id,
     })),
   ];
-  return `<section class="kitchen section" id="kitchen"><div class="outer wheel-head"><div class="section-title"><p class="eyebrow dark-rule">Serving suggestions</p><h2>At the Thai <em>table.</em></h2></div><div class="wheel-controls" hidden>${controls("left", "Previous dish", 'data-wheel-step="-1"')}${controls("right", "Next dish", 'data-wheel-step="1"')}</div></div>
- <div class="dish-wheel" tabindex="0" role="region" aria-label="Thai dish gallery, scroll horizontally"><div class="wheel-track">${dishes.map(({ p, dish, image, alt, fragment }) => `<a class="dish" href="${page(p)}#${fragment}"><div class="dish-photo">${photo(image, alt, "(max-width: 660px) 84vw, 36vw")}</div><div class="dish-caption"><div><small>${p.name}</small><h3>${dish}</h3></div>${icon("northeast")}</div></a>`).join("")}</div></div><div class="outer wheel-foot"><span class="wheel-index" aria-hidden="true">01 / ${String(dishes.length).padStart(2, "0")}</span><div class="wheel-line"><span></span></div></div><span data-dish-live class="sr-only" aria-live="polite"></span></section>`;
+  return `<section class="kitchen section" id="kitchen"><div class="outer wheel-head"><div class="section-title"><p class="eyebrow dark-rule">Serving suggestions</p><h2>At the Thai <em>table.</em></h2></div><div class="wheel-controls" hidden><button class="circle wheel-playback" type="button" data-wheel-playback aria-controls="dish-wheel" aria-label="Pause automatic dish scrolling">${icon("pause")}${icon("play")}</button>${controls("left", "Previous dish", 'data-wheel-step="-1"')}${controls("right", "Next dish", 'data-wheel-step="1"')}</div></div>
+ <div class="dish-wheel" id="dish-wheel" tabindex="0" role="region" aria-label="Thai dish gallery, scroll horizontally"><div class="wheel-track">${dishes.map(({ p, dish, image, alt, fragment }) => `<a class="dish" href="${page(p)}#${fragment}"><div class="dish-photo">${photo(image, alt, "(max-width: 660px) 84vw, 36vw")}</div><div class="dish-caption"><div><small>${p.name}</small><h3>${dish}</h3></div>${icon("northeast")}</div></a>`).join("")}</div></div><div class="outer wheel-foot"><span class="wheel-index" aria-hidden="true">01 / ${String(dishes.length).padStart(2, "0")}</span><div class="wheel-line"><span></span></div></div><span data-dish-live class="sr-only" aria-live="polite"></span></section>`;
 }
 function about() {
   return `<section id="about" class="about"><div class="about-photo">${photo("rice-grain", "A bamboo tray of uncooked rice in warm light", "(max-width: 700px) 100vw, 50vw", false, true)}</div><div class="about-copy"><p class="eyebrow light-rule">About Pankao</p><h2>A noodle maker<br>in <em>Nonthaburi.</em></h2><p>Saha Pankao makes dried rice noodles in Sai Noi, Thailand. Alongside its own <a class="about-brand-link" href="#mr-noodles">Mr. Noodles</a> range, the company manufactures noodles for other brands.</p><p>For a private-label project, the conversation starts with the dish you have in mind and the cut that suits it.</p><a href="#contact" class="text-link">Talk to Pankao ${icon("right")}</a></div></section>`;

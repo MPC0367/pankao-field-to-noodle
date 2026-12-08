@@ -545,6 +545,31 @@
     $(".wheel-line span").style.width = 100 / count + "%";
     const pos = (card) =>
       card.offsetLeft + (card.offsetWidth - wheel.clientWidth) / 2;
+    const section = wheel.closest(".kitchen");
+    const playback = $("[data-wheel-playback]", section);
+    const live = $("[data-dish-live]", section);
+    const dwell = 4000;
+    let playing = !motion.matches;
+    let visible = false;
+    let hovering = false;
+    let touching = false;
+    let rotationTimer = 0;
+
+    function scheduleRotation() {
+      clearTimeout(rotationTimer);
+      const focus = document.activeElement;
+      const reading = section.contains(focus) && focus !== playback;
+      const active = playing && visible && !document.hidden && !hovering && !touching && !reading;
+      live.setAttribute("aria-live", active ? "off" : "polite");
+      if (active) rotationTimer = setTimeout(() => step(1), dwell);
+    }
+    function setPlaying(value) {
+      playing = value;
+      playback.dataset.playing = String(value);
+      playback.setAttribute("aria-label", value ? "Pause automatic dish scrolling" : "Play automatic dish scrolling");
+      scheduleRotation();
+    }
+
     let nearest = originals[0],
       timer = 0,
       frame = 0,
@@ -583,12 +608,13 @@
         go(nearest, false);
       }
       pending = null;
-      $("[data-dish-live]").textContent =
+      live.textContent =
         $("h3", nearest).textContent +
         ", dish " +
         (Number(nearest.dataset.index) + 1) +
         " of " +
         count;
+      scheduleRotation();
     }
     function step(delta) {
       const index = cards.indexOf(pending || nearest);
@@ -604,6 +630,7 @@
     wheel.addEventListener(
       "scroll",
       () => {
+        clearTimeout(rotationTimer);
         if (!frame) frame = requestAnimationFrame(paint);
         clearTimeout(timer);
         timer = setTimeout(settle, 160);
@@ -621,6 +648,35 @@
         step(event.key === "ArrowRight" ? 1 : -1);
       }
     });
+    playback.addEventListener("click", () => setPlaying(!playing));
+    section.addEventListener("focusin", scheduleRotation);
+    section.addEventListener("focusout", () => queueMicrotask(scheduleRotation));
+    wheel.addEventListener("pointerenter", (event) => {
+      hovering = event.pointerType === "mouse";
+      scheduleRotation();
+    });
+    wheel.addEventListener("pointerleave", () => {
+      hovering = false;
+      scheduleRotation();
+    });
+    wheel.addEventListener("pointerdown", () => {
+      touching = true;
+      scheduleRotation();
+    });
+    function releasePointer() {
+      if (!touching) return;
+      touching = false;
+      scheduleRotation();
+    }
+    window.addEventListener("pointerup", releasePointer);
+    window.addEventListener("pointercancel", releasePointer);
+    document.addEventListener("visibilitychange", scheduleRotation);
+    motion.addEventListener("change", () => setPlaying(!motion.matches));
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+      scheduleRotation();
+    }, { threshold: 0.25 }).observe(wheel);
+    setPlaying(playing);
     $(".wheel-controls").hidden = false;
     go(nearest, false);
     paint();

@@ -8,7 +8,7 @@ A standalone English-language web preview for OEM and private-label buyers. The 
 
 Visitors explore a Thai landscape, browse four published noodle formats, read pairing notes, and contact the manufacturer. The photographic noodle gallery supports swipe, trackpad, mouse wheel, keyboard and arrow controls. Each photograph opens its own format and pairing guide. A separate Mr. Noodles feature presents Pankao’s in-house brand with its rice vermicelli and rice stick formats. The hero and dish wheel support direct selection, touch, and reduced motion. A buyer can reach a real phone or email from any product. The food, ingredients and landscape are illustrative AI imagery.
 
-The opening redraws Pankao’s historic oval, PK initials and rice ears in field green and clay. The same seal appears in the masthead. As visitors scroll, the rice-field image moves through three blended depths before the paper edge of the collection rises into view. Reduced-motion mode uses the still landscape and skips the opening. The shared footer carries the studio’s official linked O2 mark.
+The masthead, opening, footer and favicon share a geometric PK monogram. A clay-coloured rice grain forms the upper arm of the K. The dish wheel advances while in view, with a pause control and a manual default for reduced motion. As visitors scroll, the rice-field image moves through three blended depths before the paper edge of the collection rises into view. Reduced-motion mode uses the still landscape and skips the opening. The shared footer carries the studio’s official linked O2 mark.
 
 ## Content sources
 
